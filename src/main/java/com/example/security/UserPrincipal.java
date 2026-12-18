@@ -1,7 +1,6 @@
 package com.example.security;
 
 import java.security.Principal;
-import java.util.List;
 
 public class UserPrincipal implements Principal {
 

@@ -10,9 +10,9 @@
 		<relativePath />
 	</parent>
 	<groupId>com.fullstack</groupId>
-	<artifactId>sb-aws-example</artifactId>	
+	<artifactId>sb-aws-service-1</artifactId>	
 	<version>0.0.1-SNAPSHOT</version>
-	<name>sb-aws-example</name>
+	<name>sb-aws-service-1</name>
 	<description>Demo project for Spring Boot</description>
 
 	<properties>

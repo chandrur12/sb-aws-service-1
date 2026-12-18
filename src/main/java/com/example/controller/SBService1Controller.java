@@ -1,5 +1,7 @@
 package com.example.controller;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.security.Principal;
 import java.util.Map;
 
@@ -51,17 +53,19 @@ public class SBService1Controller {
 
 	@GetMapping("/profile")
 	public ResponseEntity<Map<String, Object>> getProfile(Principal principal) {
-	    UserPrincipal userPrincipal = (UserPrincipal) principal;
-	    return ResponseEntity.ok(Map.of(
-	            "username", userPrincipal.getName(),
-	            "role", userPrincipal.getRole()
-	    ));
+		UserPrincipal userPrincipal = (UserPrincipal) principal;
+		return ResponseEntity.ok(Map.of("username", userPrincipal.getName(), "role", userPrincipal.getRole()));
 	}
-	
+
 	// Or inject standard java.security.Principal and cast if needed
 	@GetMapping("/username")
 	public ResponseEntity<String> getUsername(Principal principal) {
 		return ResponseEntity.ok("Username: " + principal.getName());
+	}
+
+	@GetMapping("/pod-info")
+	public String getPodInfo() throws UnknownHostException {
+		return "Handled by Pod: " + InetAddress.getLocalHost().getHostName();
 	}
 
 }
